@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-plaguekind-nodes-only-sparse-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI-PlagueKind-Nodes-only-sparse with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-plaguekind-nodes-only-sparse-offline"
+Upstream = "https://github.com/ethanfel/ComfyUI-PlagueKind-Nodes-only-sparse.git"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI-PlagueKind-Nodes-only-sparse (Offline)"
+Icon = ""
