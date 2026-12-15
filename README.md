@@ -1,40 +1,62 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="PlagueKind Sparse · 为视频生成模型配置分块稀疏注意力"></h1>
+# PlagueKind Sparse
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-为 MiniMax H3 接入分块稀疏注意力。通过稀疏比例、块大小和最短序列长度控制适用范围，并可保留音频路径或末段的稠密计算。
+## 简介
 
-## 使用示例
+为 MiniMax H3 接入分块稀疏注意力。
 
-![接入视频生成模型 → 设定稀疏比例和块大小 → 指定末段稠密计算步数 → 使用调整后的模型采样](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 可调节稀疏比例、块大小和最短序列长度
+- 用 `dense_last_steps` 指定末段稠密计算步数
+- 可通过 `protect_audio` 保留音频路径的原有计算
+
+<a name="catalog"></a>
+
+[查看参数与接线图](#ports)
+
+## 示例
+
+<details>
+<summary>为视频采样设置稀疏注意力</summary>
+
+相关节点　[H3 SLA Attention](#node-1)
+
+![为视频采样设置稀疏注意力](docs-cn/art/workflow.svg)
+
+![H3 SLA Attention 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [H3 SLA Attention](#node-1)。
+
+给视频生成模型接入分块稀疏注意力。可设置启用所需的最短序列长度，并在最后几步恢复稠密计算，观察细节与采样耗时的变化。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.4**　·　**1** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-plaguekind-nodes-only-sparse-offline@1.0.4 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **H3 SLA Attention**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `H3 SLA Attention`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+<a name="ports"></a>
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [H3 SLA Attention](#node-1) | `H3SLAAttention` | 3 / 4 | `MODEL` |
+## 参数与接线图
 
 <a name="node-1"></a>
 
-### H3 SLA Attention
+<details>
+<summary>H3 SLA Attention</summary>
 
 工作流标识 `H3SLAAttention`　·　菜单 `PlagueKind/model_patches/minimax`
 
@@ -51,13 +73,13 @@ comfy node install comfyui-plaguekind-nodes-only-sparse-offline@1.0.4 --mode loc
 | 可选 | `enabled` | `BOOLEAN` | 布尔值 |
 | 输出 1 | `MODEL` | `MODEL` | 扩散模型 |
 
-## 参考资料
+</details>
 
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+---
+
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
